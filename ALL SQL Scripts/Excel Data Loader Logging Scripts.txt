@@ -1,0 +1,355 @@
+IF NOT EXISTS (SELECT 1 FROM sys.tables WHERE name = 'Dataload_Batch' AND schema_id = SCHEMA_ID('dbo'))
+BEGIN
+    CREATE TABLE dbo.Dataload_Batch
+    (
+        BatchId            BIGINT IDENTITY(1,1) PRIMARY KEY,
+        BatchStartTime     DATETIME2 NOT NULL DEFAULT SYSDATETIME(),
+        BatchEndTime       DATETIME2 NULL,
+        SourceRootPath     NVARCHAR(500) NOT NULL,
+        Status             VARCHAR(20) NOT NULL,  -- Running / Success / Failed / Partial
+        TotalFiles         INT NULL,
+        TotalSuccessFiles  INT NULL,
+        TotalFailedFiles   INT NULL,
+        CreatedBy          NVARCHAR(100) NULL,
+        CreatedOn          DATETIME2 NOT NULL DEFAULT SYSDATETIME()
+    );
+END
+GO
+
+
+IF NOT EXISTS (SELECT 1 FROM sys.tables WHERE name = 'Dataload_FolderLog' AND schema_id = SCHEMA_ID('dbo'))
+BEGIN
+    CREATE TABLE dbo.Dataload_FolderLog
+    (
+        FolderLogId    BIGINT IDENTITY(1,1) PRIMARY KEY,
+        BatchId        BIGINT NOT NULL,
+        FolderPath     NVARCHAR(1000) NOT NULL,
+        StartTime      DATETIME2 NOT NULL DEFAULT SYSDATETIME(),
+        EndTime        DATETIME2 NULL,
+        Status         VARCHAR(20) NOT NULL,
+
+        CONSTRAINT FK_Dataload_Folder_Batch
+            FOREIGN KEY (BatchId) 
+            REFERENCES dbo.Dataload_Batch(BatchId)
+    );
+END
+GO
+
+
+IF NOT EXISTS (SELECT 1 FROM sys.tables WHERE name = 'Dataload_FileLog' AND schema_id = SCHEMA_ID('dbo'))
+BEGIN
+    CREATE TABLE dbo.Dataload_FileLog
+    (
+        FileLogId       BIGINT IDENTITY(1,1) PRIMARY KEY,
+        BatchId         BIGINT NOT NULL,
+        FolderLogId     BIGINT NOT NULL,
+        FileName        NVARCHAR(500) NOT NULL,
+        FileFullPath    NVARCHAR(1000) NOT NULL,
+        FileSizeKB      DECIMAL(18,2) NULL,
+        FileHash        VARCHAR(64) NULL,
+        StartTime       DATETIME2 NOT NULL DEFAULT SYSDATETIME(),
+        EndTime         DATETIME2 NULL,
+        Status          VARCHAR(20) NOT NULL,
+        TotalRows       INT NULL,
+        InsertedRows    INT NULL,
+        FailedRows      INT NULL,
+        ErrorMessage    NVARCHAR(MAX) NULL,
+
+        CONSTRAINT FK_Dataload_File_Batch
+            FOREIGN KEY (BatchId) 
+            REFERENCES dbo.Dataload_Batch(BatchId),
+
+        CONSTRAINT FK_Dataload_File_Folder
+            FOREIGN KEY (FolderLogId) 
+            REFERENCES dbo.Dataload_FolderLog(FolderLogId)
+    );
+END
+GO
+
+IF NOT EXISTS (SELECT 1 FROM sys.tables WHERE name = 'Dataload_SheetLog' AND schema_id = SCHEMA_ID('dbo'))
+BEGIN
+    CREATE TABLE dbo.Dataload_SheetLog
+    (
+        SheetLogId      BIGINT IDENTITY(1,1) PRIMARY KEY,
+        FileLogId       BIGINT NOT NULL,
+        SheetName       NVARCHAR(255) NOT NULL,
+        TargetTableName NVARCHAR(255) NOT NULL,
+        StartTime       DATETIME2 NOT NULL DEFAULT SYSDATETIME(),
+        EndTime         DATETIME2 NULL,
+        Status          VARCHAR(20) NOT NULL,
+        InsertedRows    INT NULL,
+        FailedRows      INT NULL,
+        ErrorMessage    NVARCHAR(MAX) NULL,
+
+        CONSTRAINT FK_Dataload_Sheet_File
+            FOREIGN KEY (FileLogId) 
+            REFERENCES dbo.Dataload_FileLog(FileLogId)
+    );
+END
+GO
+
+IF NOT EXISTS (SELECT 1 FROM sys.tables WHERE name = 'Dataload_ErrorLog' AND schema_id = SCHEMA_ID('dbo'))
+BEGIN
+    CREATE TABLE dbo.Dataload_ErrorLog
+    (
+        ErrorLogId      BIGINT IDENTITY(1,1) PRIMARY KEY,
+        BatchId         BIGINT NULL,
+        FolderLogId     BIGINT NULL,
+        FileLogId       BIGINT NULL,
+        SheetLogId      BIGINT NULL,
+        ErrorMessage    NVARCHAR(MAX),
+        ErrorProcedure  NVARCHAR(255),
+        ErrorLine       INT,
+        ErrorDateTime   DATETIME2 NOT NULL DEFAULT SYSDATETIME()
+    );
+END
+GO
+
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'IX_Dataload_FileLog_BatchId')
+BEGIN
+    CREATE INDEX IX_Dataload_FileLog_BatchId 
+    ON dbo.Dataload_FileLog(BatchId);
+END
+GO
+
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'IX_Dataload_SheetLog_FileLogId')
+BEGIN
+    CREATE INDEX IX_Dataload_SheetLog_FileLogId 
+    ON dbo.Dataload_SheetLog(FileLogId);
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.usp_Dataload_StartBatch
+    @SourceRootPath NVARCHAR(500),
+    @CreatedBy NVARCHAR(100),
+    @BatchId BIGINT OUTPUT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    INSERT INTO dbo.Dataload_Batch
+    (
+        SourceRootPath,
+        Status,
+        CreatedBy
+    )
+    VALUES
+    (
+        @SourceRootPath,
+        'Running',
+        @CreatedBy
+    );
+
+    SET @BatchId = SCOPE_IDENTITY();
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.usp_Dataload_EndBatch
+    @BatchId BIGINT,
+    @Status VARCHAR(20),
+    @TotalFiles INT,
+    @TotalSuccessFiles INT,
+    @TotalFailedFiles INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    UPDATE dbo.Dataload_Batch
+    SET
+        BatchEndTime = SYSDATETIME(),
+        Status = @Status,
+        TotalFiles = @TotalFiles,
+        TotalSuccessFiles = @TotalSuccessFiles,
+        TotalFailedFiles = @TotalFailedFiles
+    WHERE BatchId = @BatchId;
+END
+GO
+
+
+CREATE OR ALTER PROCEDURE dbo.usp_Dataload_StartFolder
+    @BatchId BIGINT,
+    @FolderPath NVARCHAR(1000),
+    @FolderLogId BIGINT OUTPUT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    INSERT INTO dbo.Dataload_FolderLog
+    (
+        BatchId,
+        FolderPath,
+        Status
+    )
+    VALUES
+    (
+        @BatchId,
+        @FolderPath,
+        'Running'
+    );
+
+    SET @FolderLogId = SCOPE_IDENTITY();
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.usp_Dataload_EndFolder
+    @FolderLogId BIGINT,
+    @Status VARCHAR(20)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    UPDATE dbo.Dataload_FolderLog
+    SET
+        EndTime = SYSDATETIME(),
+        Status = @Status
+    WHERE FolderLogId = @FolderLogId;
+END
+GO
+
+
+CREATE OR ALTER PROCEDURE dbo.usp_Dataload_StartFile
+    @BatchId BIGINT,
+    @FolderLogId BIGINT,
+    @FileName NVARCHAR(500),
+    @FileFullPath NVARCHAR(1000),
+    @FileSizeKB DECIMAL(18,2) = NULL,
+    @FileHash VARCHAR(64) = NULL,
+    @FileLogId BIGINT OUTPUT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    INSERT INTO dbo.Dataload_FileLog
+    (
+        BatchId,
+        FolderLogId,
+        FileName,
+        FileFullPath,
+        FileSizeKB,
+        FileHash,
+        Status
+    )
+    VALUES
+    (
+        @BatchId,
+        @FolderLogId,
+        @FileName,
+        @FileFullPath,
+        @FileSizeKB,
+        @FileHash,
+        'Running'
+    );
+
+    SET @FileLogId = SCOPE_IDENTITY();
+END
+GO
+
+
+CREATE OR ALTER PROCEDURE dbo.usp_Dataload_EndFile
+    @FileLogId BIGINT,
+    @Status VARCHAR(20),
+    @TotalRows INT = NULL,
+    @InsertedRows INT = NULL,
+    @FailedRows INT = NULL,
+    @ErrorMessage NVARCHAR(MAX) = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    UPDATE dbo.Dataload_FileLog
+    SET
+        EndTime = SYSDATETIME(),
+        Status = @Status,
+        TotalRows = @TotalRows,
+        InsertedRows = @InsertedRows,
+        FailedRows = @FailedRows,
+        ErrorMessage = @ErrorMessage
+    WHERE FileLogId = @FileLogId;
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.usp_Dataload_StartSheet
+    @FileLogId BIGINT,
+    @SheetName NVARCHAR(255),
+    @TargetTableName NVARCHAR(255),
+    @SheetLogId BIGINT OUTPUT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    INSERT INTO dbo.Dataload_SheetLog
+    (
+        FileLogId,
+        SheetName,
+        TargetTableName,
+        Status
+    )
+    VALUES
+    (
+        @FileLogId,
+        @SheetName,
+        @TargetTableName,
+        'Running'
+    );
+
+    SET @SheetLogId = SCOPE_IDENTITY();
+END
+GO
+
+
+CREATE OR ALTER PROCEDURE dbo.usp_Dataload_EndSheet
+    @SheetLogId BIGINT,
+    @Status VARCHAR(20),
+    @InsertedRows INT = NULL,
+    @FailedRows INT = NULL,
+    @ErrorMessage NVARCHAR(MAX) = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    UPDATE dbo.Dataload_SheetLog
+    SET
+        EndTime = SYSDATETIME(),
+        Status = @Status,
+        InsertedRows = @InsertedRows,
+        FailedRows = @FailedRows,
+        ErrorMessage = @ErrorMessage
+    WHERE SheetLogId = @SheetLogId;
+END
+GO
+
+
+CREATE OR ALTER PROCEDURE dbo.usp_Dataload_LogError
+    @BatchId BIGINT = NULL,
+    @FolderLogId BIGINT = NULL,
+    @FileLogId BIGINT = NULL,
+    @SheetLogId BIGINT = NULL,
+    @ErrorMessage NVARCHAR(MAX),
+    @ErrorProcedure NVARCHAR(255) = NULL,
+    @ErrorLine INT = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    INSERT INTO dbo.Dataload_ErrorLog
+    (
+        BatchId,
+        FolderLogId,
+        FileLogId,
+        SheetLogId,
+        ErrorMessage,
+        ErrorProcedure,
+        ErrorLine
+    )
+    VALUES
+    (
+        @BatchId,
+        @FolderLogId,
+        @FileLogId,
+        @SheetLogId,
+        @ErrorMessage,
+        @ErrorProcedure,
+        @ErrorLine
+    );
+END
+GO

@@ -1,0 +1,32 @@
+CREATE OR ALTER PROCEDURE dbo.usp_GetBatchStatusForEmail
+(
+    @BatchID BIGINT = NULL
+)
+AS
+BEGIN
+    SET NOCOUNT ON;
+ 
+    SELECT 
+        FileName AS [File Name],
+        FullPath,
+        ISNULL(SheetName, 'N/A') AS [Sheet Name],
+        CASE 
+            WHEN ErrorMessages IS NULL THEN 'Success' 
+            ELSE 'Failed' 
+        END AS [Status],
+        ISNULL(InsertedRows, 0) AS [Inserted Rows],
+        ISNULL(DeletedRows, 0) AS [Deleted Rows],
+        ISNULL(ErrorMessages, '-') AS [Error Details],
+        -- Formats date to something like "Feb 25, 2026 06:07"
+        FORMAT(ProcessedAt, 'MMM dd, yyyy HH:mm') AS [Processed At]
+    FROM 
+        dbo.Excel_Job_Tracker -- Update table name here if it differs
+    WHERE 
+        (@BatchID IS NULL OR BatchID = @BatchID)
+    ORDER BY 
+        CASE WHEN ErrorMessages IS NULL THEN 1 ELSE 0 END, -- Puts Failures at the top of the email
+        FileName, 
+        SheetName;
+ 
+END;
+GO

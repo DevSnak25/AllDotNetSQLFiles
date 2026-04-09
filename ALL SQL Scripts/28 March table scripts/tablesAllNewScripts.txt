@@ -1,0 +1,997 @@
+
+
+CREATE TABLE dbo.E01_AdminExpense (
+    SNo BIGINT IDENTITY(1,1) NOT NULL,
+
+    FY varchar(50) NOT NULL,
+    DataType varchar(200) NOT NULL,
+    Metric varchar(200) NOT NULL,
+    Category varchar(200) NOT NULL,
+    Subcategory varchar(200) NOT NULL,
+
+    APR varchar(50) NULL,
+    MAY varchar(50) NULL,
+    JUN varchar(50) NULL,
+    JUL varchar(50) NULL,
+    AUG varchar(50) NULL,
+    SEP varchar(50) NULL,
+    OCT varchar(50) NULL,
+    NOV varchar(50) NULL,
+    DEC varchar(50) NULL,
+    JAN varchar(50) NULL,
+    FEB varchar(50) NULL,
+    MAR varchar(50) NULL,
+
+    InsertedDateTime datetime NULL,
+
+    CONSTRAINT PK_E01_AdminExpense
+        PRIMARY KEY CLUSTERED (SNo)
+);
+GO
+
+
+
+
+CREATE NONCLUSTERED INDEX E01_AdminExpense
+ON dbo.E01_AdminExpense
+(
+    FY,
+    DataType,
+    Metric,
+    Category,
+    Subcategory
+);
+
+
+
+==============================
+
+
+
+
+CREATE TABLE dbo.E01_Balancesheet (
+    SNo BIGINT IDENTITY(1,1) NOT NULL,
+
+    FY varchar(50) NOT NULL,
+    DataType varchar(200) NOT NULL,
+    Metric varchar(200) NOT NULL,
+    Category varchar(200) NOT NULL,
+    Subcategory varchar(200) NOT NULL,
+
+    APR varchar(50) NULL,
+    MAY varchar(50) NULL,
+    JUN varchar(50) NULL,
+    JUL varchar(50) NULL,
+    AUG varchar(50) NULL,
+    SEP varchar(50) NULL,
+    OCT varchar(50) NULL,
+    NOV varchar(50) NULL,
+    DEC varchar(50) NULL,
+    JAN varchar(50) NULL,
+    FEB varchar(50) NULL,
+    MAR varchar(50) NULL,
+
+    InsertedDateTime datetime NULL,
+
+    CONSTRAINT PK_E01_Balancesheet
+        PRIMARY KEY CLUSTERED (SNo)
+);
+GO
+
+
+
+
+CREATE NONCLUSTERED INDEX E01_Balancesheet
+ON dbo.E01_Balancesheet
+(
+    FY,
+    DataType,
+    Metric,
+    Category,
+    Subcategory
+);
+
+
+========================================
+
+
+CREATE TABLE dbo.E01_Dom_Man_Parts_Expense (
+    SNo BIGINT IDENTITY(1,1) NOT NULL,
+
+    FY varchar(50) NOT NULL,
+    DataType varchar(200) NOT NULL,
+    Metric varchar(200) NOT NULL,
+    Category varchar(200) NOT NULL,
+    Subcategory varchar(200) NOT NULL,
+
+    APR varchar(50) NULL,
+    MAY varchar(50) NULL,
+    JUN varchar(50) NULL,
+    JUL varchar(50) NULL,
+    AUG varchar(50) NULL,
+    SEP varchar(50) NULL,
+    OCT varchar(50) NULL,
+    NOV varchar(50) NULL,
+    DEC varchar(50) NULL,
+    JAN varchar(50) NULL,
+    FEB varchar(50) NULL,
+    MAR varchar(50) NULL,
+
+    InsertedDateTime datetime NULL,
+
+    CONSTRAINT PK_E01_Dom_Man_Parts_Expense
+        PRIMARY KEY CLUSTERED (SNo)
+);
+GO
+
+
+
+
+CREATE NONCLUSTERED INDEX E01_Dom_Man_Parts_Expense
+ON dbo.E01_Dom_Man_Parts_Expense
+(
+    FY,
+    DataType,
+    Metric,
+    Category,
+    Subcategory
+);
+
+
+===========================
+
+
+
+CREATE TABLE dbo.E01_Dom_Man_Product_Expense (
+    SNo BIGINT IDENTITY(1,1) NOT NULL,
+
+    FY varchar(50) NOT NULL,
+    DataType varchar(200) NOT NULL,
+    Metric varchar(200) NOT NULL,
+    Category varchar(200) NOT NULL,
+    Subcategory varchar(200) NOT NULL,
+
+    APR varchar(50) NULL,
+    MAY varchar(50) NULL,
+    JUN varchar(50) NULL,
+    JUL varchar(50) NULL,
+    AUG varchar(50) NULL,
+    SEP varchar(50) NULL,
+    OCT varchar(50) NULL,
+    NOV varchar(50) NULL,
+    DEC varchar(50) NULL,
+    JAN varchar(50) NULL,
+    FEB varchar(50) NULL,
+    MAR varchar(50) NULL,
+
+    InsertedDateTime datetime NULL,
+
+    CONSTRAINT PK_E01_Dom_Man_Product_Expense
+        PRIMARY KEY CLUSTERED (SNo)
+);
+GO
+
+
+
+
+CREATE NONCLUSTERED INDEX E01_Dom_Man_Product_Expense
+ON dbo.E01_Dom_Man_Product_Expense
+(
+    FY,
+    DataType,
+    Metric,
+    Category,
+    Subcategory
+);
+
+
+
+
+
+
+
+
+============================================
+
+CREATE TABLE dbo.E01_Dom_Selling_Parts_Expense (
+    SNo BIGINT IDENTITY(1,1) NOT NULL,
+
+    FY varchar(50) NOT NULL,
+    DataType varchar(200) NOT NULL,
+    Metric varchar(200) NOT NULL,
+    Category varchar(200) NOT NULL,
+    Subcategory varchar(200) NOT NULL,
+
+    APR varchar(50) NULL,
+    MAY varchar(50) NULL,
+    JUN varchar(50) NULL,
+    JUL varchar(50) NULL,
+    AUG varchar(50) NULL,
+    SEP varchar(50) NULL,
+    OCT varchar(50) NULL,
+    NOV varchar(50) NULL,
+    DEC varchar(50) NULL,
+    JAN varchar(50) NULL,
+    FEB varchar(50) NULL,
+    MAR varchar(50) NULL,
+
+    InsertedDateTime datetime NULL,
+
+    CONSTRAINT PK_E01_Dom_Selling_Parts_Expense
+        PRIMARY KEY CLUSTERED (SNo)
+);
+GO
+
+
+
+
+CREATE NONCLUSTERED INDEX E01_Dom_Selling_Parts_Expense
+ON dbo.E01_Dom_Selling_Parts_Expense
+(
+    FY,
+    DataType,
+    Metric,
+    Category,
+    Subcategory
+);
+
+
+============================================
+
+
+
+CREATE TABLE dbo.E01_Dom_Selling_Product_Expense (
+    SNo BIGINT IDENTITY(1,1) NOT NULL,
+
+    FY varchar(50) NOT NULL,
+    DataType varchar(200) NOT NULL,
+    Metric varchar(200) NOT NULL,
+    Category varchar(200) NOT NULL,
+    Subcategory varchar(200) NOT NULL,
+
+    APR varchar(50) NULL,
+    MAY varchar(50) NULL,
+    JUN varchar(50) NULL,
+    JUL varchar(50) NULL,
+    AUG varchar(50) NULL,
+    SEP varchar(50) NULL,
+    OCT varchar(50) NULL,
+    NOV varchar(50) NULL,
+    DEC varchar(50) NULL,
+    JAN varchar(50) NULL,
+    FEB varchar(50) NULL,
+    MAR varchar(50) NULL,
+
+    InsertedDateTime datetime NULL,
+
+    CONSTRAINT PK_E01_Dom_Selling_Product_Expense
+        PRIMARY KEY CLUSTERED (SNo)
+);
+GO
+
+
+
+
+CREATE NONCLUSTERED INDEX E01_Dom_Selling_Product_Expense
+ON dbo.E01_Dom_Selling_Product_Expense
+(
+    FY,
+    DataType,
+    Metric,
+    Category,
+    Subcategory
+);
+
+
+============================================
+
+
+
+
+
+
+CREATE TABLE dbo.E01_Domestic_Parts (
+    SNo BIGINT IDENTITY(1,1) NOT NULL,
+
+    FY varchar(50) NOT NULL,
+    DataType varchar(200) NOT NULL,
+    Metric varchar(200) NOT NULL,
+    Category varchar(200) NOT NULL,
+    Subcategory varchar(200) NOT NULL,
+
+    APR varchar(50) NULL,
+    MAY varchar(50) NULL,
+    JUN varchar(50) NULL,
+    JUL varchar(50) NULL,
+    AUG varchar(50) NULL,
+    SEP varchar(50) NULL,
+    OCT varchar(50) NULL,
+    NOV varchar(50) NULL,
+    DEC varchar(50) NULL,
+    JAN varchar(50) NULL,
+    FEB varchar(50) NULL,
+    MAR varchar(50) NULL,
+
+    InsertedDateTime datetime NULL,
+
+    CONSTRAINT PK_E01_Domestic_Parts
+        PRIMARY KEY CLUSTERED (SNo)
+);
+GO
+
+
+
+
+CREATE NONCLUSTERED INDEX E01_Domestic_Parts
+ON dbo.E01_Domestic_Parts
+(
+    FY,
+    DataType,
+    Metric,
+    Category,
+    Subcategory
+);
+
+
+
+
+
+===================================================
+
+
+CREATE TABLE dbo.E01_Domestic_Product (
+    SNo BIGINT IDENTITY(1,1) NOT NULL,
+
+    FY varchar(50) NOT NULL,
+    DataType varchar(200) NOT NULL,
+    Metric varchar(200) NOT NULL,
+    Category varchar(200) NOT NULL,
+    Subcategory varchar(200) NOT NULL,
+
+    APR varchar(50) NULL,
+    MAY varchar(50) NULL,
+    JUN varchar(50) NULL,
+    JUL varchar(50) NULL,
+    AUG varchar(50) NULL,
+    SEP varchar(50) NULL,
+    OCT varchar(50) NULL,
+    NOV varchar(50) NULL,
+    DEC varchar(50) NULL,
+    JAN varchar(50) NULL,
+    FEB varchar(50) NULL,
+    MAR varchar(50) NULL,
+
+    InsertedDateTime datetime NULL,
+
+    CONSTRAINT PK_E01_Domestic_Product
+        PRIMARY KEY CLUSTERED (SNo)
+);
+GO
+
+
+
+
+CREATE NONCLUSTERED INDEX E01_Domestic_Product
+ON dbo.E01_Domestic_Product
+(
+    FY,
+    DataType,
+    Metric,
+    Category,
+    Subcategory
+);
+
+
+
+
+===================================================
+
+CREATE TABLE dbo.E01_Exp_Man_Parts_Expense (
+    SNo BIGINT IDENTITY(1,1) NOT NULL,
+
+    FY varchar(50) NOT NULL,
+    DataType varchar(200) NOT NULL,
+    Metric varchar(200) NOT NULL,
+    Category varchar(200) NOT NULL,
+    Subcategory varchar(200) NOT NULL,
+
+    APR varchar(50) NULL,
+    MAY varchar(50) NULL,
+    JUN varchar(50) NULL,
+    JUL varchar(50) NULL,
+    AUG varchar(50) NULL,
+    SEP varchar(50) NULL,
+    OCT varchar(50) NULL,
+    NOV varchar(50) NULL,
+    DEC varchar(50) NULL,
+    JAN varchar(50) NULL,
+    FEB varchar(50) NULL,
+    MAR varchar(50) NULL,
+
+    InsertedDateTime datetime NULL,
+
+    CONSTRAINT PK_E01_Exp_Man_Parts_Expense
+        PRIMARY KEY CLUSTERED (SNo)
+);
+GO
+
+
+
+
+CREATE NONCLUSTERED INDEX E01_Exp_Man_Parts_Expense
+ON dbo.E01_Exp_Man_Parts_Expense
+(
+    FY,
+    DataType,
+    Metric,
+    Category,
+    Subcategory
+);
+
+
+
+
+===================================================
+
+CREATE TABLE dbo.E01_Exp_Man_Product_Expense (
+    SNo BIGINT IDENTITY(1,1) NOT NULL,
+
+    FY varchar(50) NOT NULL,
+    DataType varchar(200) NOT NULL,
+    Metric varchar(200) NOT NULL,
+    Category varchar(200) NOT NULL,
+    Subcategory varchar(200) NOT NULL,
+
+    APR varchar(50) NULL,
+    MAY varchar(50) NULL,
+    JUN varchar(50) NULL,
+    JUL varchar(50) NULL,
+    AUG varchar(50) NULL,
+    SEP varchar(50) NULL,
+    OCT varchar(50) NULL,
+    NOV varchar(50) NULL,
+    DEC varchar(50) NULL,
+    JAN varchar(50) NULL,
+    FEB varchar(50) NULL,
+    MAR varchar(50) NULL,
+
+    InsertedDateTime datetime NULL,
+
+    CONSTRAINT PK_E01_Exp_Man_Product_Expense
+        PRIMARY KEY CLUSTERED (SNo)
+);
+GO
+
+
+
+
+CREATE NONCLUSTERED INDEX E01_Exp_Man_Product_Expense
+ON dbo.E01_Exp_Man_Product_Expense
+(
+    FY,
+    DataType,
+    Metric,
+    Category,
+    Subcategory
+);
+
+
+
+
+
+===================================================
+
+
+CREATE TABLE dbo.E01_Exp_Selling_Parts_Expense (
+    SNo BIGINT IDENTITY(1,1) NOT NULL,
+
+    FY varchar(50) NOT NULL,
+    DataType varchar(200) NOT NULL,
+    Metric varchar(200) NOT NULL,
+    Category varchar(200) NOT NULL,
+    Subcategory varchar(200) NOT NULL,
+
+    APR varchar(50) NULL,
+    MAY varchar(50) NULL,
+    JUN varchar(50) NULL,
+    JUL varchar(50) NULL,
+    AUG varchar(50) NULL,
+    SEP varchar(50) NULL,
+    OCT varchar(50) NULL,
+    NOV varchar(50) NULL,
+    DEC varchar(50) NULL,
+    JAN varchar(50) NULL,
+    FEB varchar(50) NULL,
+    MAR varchar(50) NULL,
+
+    InsertedDateTime datetime NULL,
+
+    CONSTRAINT PK_E01_Exp_Selling_Parts_Expense
+        PRIMARY KEY CLUSTERED (SNo)
+);
+GO
+
+
+
+
+CREATE NONCLUSTERED INDEX E01_Exp_Selling_Parts_Expense
+ON dbo.E01_Exp_Selling_Parts_Expense
+(
+    FY,
+    DataType,
+    Metric,
+    Category,
+    Subcategory
+);
+
+
+
+
+===================================================
+CREATE TABLE dbo.E01_Exp_Selling_Product_Exp (
+    SNo BIGINT IDENTITY(1,1) NOT NULL,
+
+    FY varchar(50) NOT NULL,
+    DataType varchar(200) NOT NULL,
+    Metric varchar(200) NOT NULL,
+    Category varchar(200) NOT NULL,
+    Subcategory varchar(200) NOT NULL,
+
+    APR varchar(50) NULL,
+    MAY varchar(50) NULL,
+    JUN varchar(50) NULL,
+    JUL varchar(50) NULL,
+    AUG varchar(50) NULL,
+    SEP varchar(50) NULL,
+    OCT varchar(50) NULL,
+    NOV varchar(50) NULL,
+    DEC varchar(50) NULL,
+    JAN varchar(50) NULL,
+    FEB varchar(50) NULL,
+    MAR varchar(50) NULL,
+
+    InsertedDateTime datetime NULL,
+
+    CONSTRAINT PK_E01_Exp_Selling_Product_Exp
+        PRIMARY KEY CLUSTERED (SNo)
+);
+GO
+
+
+
+
+CREATE NONCLUSTERED INDEX E01_Exp_Selling_Product_Exp
+ON dbo.E01_Exp_Selling_Product_Exp
+(
+    FY,
+    DataType,
+    Metric,
+    Category,
+    Subcategory
+);
+
+
+
+
+===================================================
+
+CREATE TABLE dbo.E01_Export_Parts (
+    SNo BIGINT IDENTITY(1,1) NOT NULL,
+
+    FY varchar(50) NOT NULL,
+    DataType varchar(200) NOT NULL,
+    Metric varchar(200) NOT NULL,
+    Category varchar(200) NOT NULL,
+    Subcategory varchar(200) NOT NULL,
+
+    APR varchar(50) NULL,
+    MAY varchar(50) NULL,
+    JUN varchar(50) NULL,
+    JUL varchar(50) NULL,
+    AUG varchar(50) NULL,
+    SEP varchar(50) NULL,
+    OCT varchar(50) NULL,
+    NOV varchar(50) NULL,
+    DEC varchar(50) NULL,
+    JAN varchar(50) NULL,
+    FEB varchar(50) NULL,
+    MAR varchar(50) NULL,
+
+    InsertedDateTime datetime NULL,
+
+    CONSTRAINT PK_E01_Export_Parts
+        PRIMARY KEY CLUSTERED (SNo)
+);
+GO
+
+
+
+
+CREATE NONCLUSTERED INDEX E01_Export_Parts
+ON dbo.E01_Export_Parts
+(
+    FY,
+    DataType,
+    Metric,
+    Category,
+    Subcategory
+);
+
+
+
+===================================================
+CREATE TABLE dbo.E01_Export_Product (
+    SNo BIGINT IDENTITY(1,1) NOT NULL,
+
+    FY varchar(50) NOT NULL,
+    DataType varchar(200) NOT NULL,
+    Metric varchar(200) NOT NULL,
+    Category varchar(200) NOT NULL,
+    Subcategory varchar(200) NOT NULL,
+
+    APR varchar(50) NULL,
+    MAY varchar(50) NULL,
+    JUN varchar(50) NULL,
+    JUL varchar(50) NULL,
+    AUG varchar(50) NULL,
+    SEP varchar(50) NULL,
+    OCT varchar(50) NULL,
+    NOV varchar(50) NULL,
+    DEC varchar(50) NULL,
+    JAN varchar(50) NULL,
+    FEB varchar(50) NULL,
+    MAR varchar(50) NULL,
+
+    InsertedDateTime datetime NULL,
+
+    CONSTRAINT PK_E01_Export_Product
+        PRIMARY KEY CLUSTERED (SNo)
+);
+GO
+
+
+
+
+CREATE NONCLUSTERED INDEX E01_Export_Product
+ON dbo.E01_Export_Product
+(
+    FY,
+    DataType,
+    Metric,
+    Category,
+    Subcategory
+);
+
+
+
+===================================================
+
+CREATE TABLE dbo.E01_Othergain_and_Financeincome (
+    SNo BIGINT IDENTITY(1,1) NOT NULL,
+
+    FY varchar(50) NOT NULL,
+    DataType varchar(200) NOT NULL,
+    Metric varchar(200) NOT NULL,
+    Category varchar(200) NOT NULL,
+    Subcategory varchar(200) NOT NULL,
+
+    APR varchar(50) NULL,
+    MAY varchar(50) NULL,
+    JUN varchar(50) NULL,
+    JUL varchar(50) NULL,
+    AUG varchar(50) NULL,
+    SEP varchar(50) NULL,
+    OCT varchar(50) NULL,
+    NOV varchar(50) NULL,
+    DEC varchar(50) NULL,
+    JAN varchar(50) NULL,
+    FEB varchar(50) NULL,
+    MAR varchar(50) NULL,
+
+    InsertedDateTime datetime NULL,
+
+    CONSTRAINT PK_E01_Othergain_and_Financeincome
+        PRIMARY KEY CLUSTERED (SNo)
+);
+GO
+
+
+
+
+CREATE NONCLUSTERED INDEX E01_Othergain_and_Financeincome
+ON dbo.E01_Othergain_and_Financeincome
+(
+    FY,
+    DataType,
+    Metric,
+    Category,
+    Subcategory
+);
+
+
+
+===================================================
+
+CREATE TABLE [dbo].[Deposit](
+    [SNo] BIGINT IDENTITY(1,1) NOT NULL,
+	[Bank] [varchar](100) NULL,
+	[Rate] [varchar](50) NULL,
+	[Amount] [varchar](50) NULL,
+	[Subject] [varchar](100) NULL,
+	[Term] [varchar](50) NULL,
+	[FD Type] [varchar](50) NULL,
+	[Start Date] [varchar](50) NULL,
+	[Maturity Date] [varchar](50) NULL,
+	[Days] [varchar](50) NULL,
+	[Interest total] [varchar](50) NULL,
+	[TDS] [varchar](50) NULL,
+	[Net Receipt] [varchar](50) NULL,
+	[Status] [varchar](50) NULL,
+	[FD NO] [varchar](100) NULL,
+	CONSTRAINT PK_Deposit
+        PRIMARY KEY CLUSTERED (SNo)
+) 
+GO
+
+
+===================================================
+
+USE [NewJobsDashborad]
+GO
+
+/****** Object:  Table [dbo].[HPVData]    Script Date: 27-03-2026 17:17:04 ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+
+
+CREATE TABLE [dbo].[HPVData](
+	[SNo] [bigint] IDENTITY(1,1) NOT NULL,
+	[FY] [int] NOT NULL,
+	[Code] [varchar](50) NOT NULL,
+	[AbrName] [varchar](100) NOT NULL,
+	[Category] [varchar](255) NOT NULL,
+	[SubCategory] [varchar](100) NULL,
+	[JAN] [decimal](18, 2) NULL,
+	[FEB] [decimal](18, 2) NULL,
+	[MAR] [decimal](18, 2) NULL,
+	[APR] [decimal](18, 2) NULL,
+	[MAY] [decimal](18, 2) NULL,
+	[JUN] [decimal](18, 2) NULL,
+	[JUL] [decimal](18, 2) NULL,
+	[AUG] [decimal](18, 2) NULL,
+	[SEP] [decimal](18, 2) NULL,
+	[OCT] [decimal](18, 2) NULL,
+	[NOV] [decimal](18, 2) NULL,
+	[DEC] [decimal](18, 2) NULL,
+ CONSTRAINT [PK_HPVData] PRIMARY KEY CLUSTERED 
+(
+	[SNo] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+
+
+
+
+========================================================
+
+
+
+CREATE TABLE [dbo].[SMC_MOD_DATA](
+    [SNo] BIGINT IDENTITY(1,1) NOT NULL,
+	[FY] VARCHAR(20) NOT NULL,
+	[DataType] [varchar](50) NULL,
+	[AbrName] [varchar](100) NULL,
+	[Category] [varchar](255) NULL,
+	[SubCategory] [varchar](100) NULL,
+	[JAN] [decimal](18, 2) NULL,
+	[FEB] [decimal](18, 2) NULL,
+	[MAR] [decimal](18, 2) NULL,
+	[APR] [decimal](18, 2) NULL,
+	[MAY] [decimal](18, 2) NULL,
+	[JUN] [decimal](18, 2) NULL,
+	[JUL] [decimal](18, 2) NULL,
+	[AUG] [decimal](18, 2) NULL,
+	[SEP] [decimal](18, 2) NULL,
+	[OCT] [decimal](18, 2) NULL,
+	[NOV] [decimal](18, 2) NULL,
+	[DEC] [decimal](18, 2) NULL,
+	CONSTRAINT PK_SMC_MOD_DATA
+        PRIMARY KEY CLUSTERED (SNo)
+) 
+GO
+
+CREATE NONCLUSTERED INDEX SMC_MOD_DATA
+ON dbo.SMC_MOD_DATA
+(
+    FY,
+    DataType,
+    AbrName,
+    Category,
+    Subcategory
+);
+
+
+
+=================================
+
+
+
+
+CREATE TABLE [dbo].[Excel_Job_Tracker](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[FileName] [nvarchar](255) NOT NULL,
+	[FullPath] [nvarchar](400) NOT NULL,
+	[LastModified] [datetime2](7) NOT NULL,
+	[ProcessedAt] [datetime2](7) NOT NULL,
+	[SheetName] [nvarchar](255) NULL,
+	[InsertedRows] [int] NULL,
+	[DeletedRows] [int] NULL,
+	[ErrorMessages] [nvarchar](max) NULL,
+	[BatchID] [bigint] NULL,
+	[InsertedDateTime] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+
+ALTER TABLE [dbo].[Excel_Job_Tracker] ADD  DEFAULT (sysutcdatetime()) FOR [ProcessedAt]
+GO
+
+
+=================================================
+
+
+
+CREATE TABLE [dbo].[ExcelTabMapping](
+	[MappingId] [int] IDENTITY(1,1) NOT NULL,
+	[ExcelTabName] [varchar](255) NOT NULL,
+	[SqlSchemaName] [varchar](50) NOT NULL,
+	[SqlTableName] [varchar](255) NOT NULL,
+	[IsActive] [bit] NOT NULL,
+	[InsertedDate] [datetime] NULL,
+	[UpdatedDate] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[MappingId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+ALTER TABLE [dbo].[ExcelTabMapping] ADD  DEFAULT ('dbo') FOR [SqlSchemaName]
+GO
+
+ALTER TABLE [dbo].[ExcelTabMapping] ADD  DEFAULT ((1)) FOR [IsActive]
+GO
+
+ALTER TABLE [dbo].[ExcelTabMapping] ADD  DEFAULT (getdate()) FOR [InsertedDate]
+GO
+
+ALTER TABLE [dbo].[ExcelTabMapping] ADD  DEFAULT (getdate()) FOR [UpdatedDate]
+GO
+
+
+
+
+
+
+===================================================================
+
+
+
+Create   PROCEDURE [dbo].[usp_GetExcelTabMapping]
+(
+    @ExcelTabName VARCHAR(255) = NULL,
+    @IsActive BIT = 1 -- Defaults to only returning Active mappings
+)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT 
+        ExcelTabName,
+        SqlSchemaName+'.'+ SqlTableName AS SqlTableName
+        
+    FROM 
+        dbo.ExcelTabMapping
+    WHERE 
+        (@ExcelTabName IS NULL OR ExcelTabName = @ExcelTabName)
+        AND (@IsActive IS NULL OR IsActive = @IsActive);
+
+END
+
+
+===========================================================
+
+
+Create  PROCEDURE [dbo].[usp_GetBatchStatusForEmail]
+(
+    @BatchID BIGINT = NULL
+)
+AS
+BEGIN
+    SET NOCOUNT ON;
+ 
+    SELECT 
+        FileName AS [File Name],
+        FullPath,
+        ISNULL(SheetName, 'N/A') AS [Sheet Name],
+        CASE 
+            WHEN ErrorMessages IS NULL THEN 'Success' 
+            ELSE 'Failed' 
+        END AS [Status],
+        ISNULL(InsertedRows, 0) AS [Inserted Rows],
+        ISNULL(DeletedRows, 0) AS [Deleted Rows],
+        ISNULL(ErrorMessages, '-') AS [Error Details],
+        -- Formats date to something like "Feb 25, 2026 06:07"
+        FORMAT(ProcessedAt, 'MMM dd, yyyy HH:mm') AS [Processed At]
+    FROM 
+        dbo.Excel_Job_Tracker -- Update table name here if it differs
+    WHERE 
+        (@BatchID IS NULL OR BatchID = @BatchID)
+    ORDER BY 
+        CASE WHEN ErrorMessages IS NULL THEN 1 ELSE 0 END, -- Puts Failures at the top of the email
+        FileName, 
+        SheetName;
+ 
+END;
+
+
+==================================================
+
+
+
+CREATE TABLE [dbo].[Daily balance](
+    [SNo] [bigint] IDENTITY(1,1) NOT NULL,
+	[Date] [datetime] NULL,
+	[Day] [varchar](20) NULL,
+	[ICICI] [varchar](50) NULL,
+	[ICICI_USD] [varchar](50) NULL,
+	[For Investment payement (Capital) INR] [varchar](50) NULL,
+	[For Expenses payment INR] [varchar](50) NULL,
+	[For Dealer received INR] [varchar](50) NULL,
+	[MUFG] [varchar](50) NULL,
+	[MUFG_USD] [varchar](50) NULL,
+	[MUFG_INR] [varchar](50) NULL,
+	[MUFG_YEN] [varchar](50) NULL,
+	[PettyCash] [varchar](50) NULL,
+	[PettyCash_INR] [varchar](50) NULL,
+	[PettyCash_USD] [varchar](50) NULL,
+	[PettyCash_JPY] [varchar](50) NULL,
+	[Bank of Maharashtra] [varchar](50) NULL,
+	[Bank of Maharashtra_INR] [varchar](50) NULL,
+	[MIZUHO] [varchar](50) NULL,
+	[MIZUHO_INR] [varchar](50) NULL,
+	[MIZUHO_USD] [varchar](50) NULL,
+	[MIZUHO_EURO] [varchar](50) NULL,
+	[SMBC Bank] [varchar](50) NULL,
+	[SMBC Bank_INR] [varchar](50) NULL,
+	[SMBC Bank_YEN] [varchar](50) NULL,
+	[SMBC Bank_USD] [varchar](50) NULL,
+	[UCO Bank] [varchar](50) NULL,
+	[UCO Bank_INR] [varchar](50) NULL,
+	[SBI] [varchar](50) NULL,
+	[SBI_INR] [varchar](50) NULL,
+	[Standard Charted Bank] [varchar](50) NULL,
+	[Standard Charted Bank_INR] [varchar](50) NULL,
+	[Standard Charted Bank_USD] [varchar](50) NULL,
+	[HDFC] [varchar](50) NULL,
+	[HDFC_INR] [varchar](50) NULL,
+	[Unspent CSR A/c 2023-24] [varchar](50) NULL,
+	[Unspent CSR A/c 2023-24_INR] [varchar](50) NULL,
+	[Unspent CSR A/c 2024-25] [varchar](50) NULL,
+	[Unspent CSR A/c 2024-25_INR] [varchar](50) NULL, CONSTRAINT [PK_Daily balance] PRIMARY KEY CLUSTERED 
+(
+	[SNo] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+
